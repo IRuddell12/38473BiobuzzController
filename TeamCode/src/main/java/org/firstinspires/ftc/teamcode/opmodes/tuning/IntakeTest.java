@@ -4,13 +4,13 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.mechanisms.Intake;
-import org.firstinspires.ftc.teamcode.mechanisms.Shooter;
+import org.firstinspires.ftc.teamcode.mechanisms.Robot;
 
 
 @TeleOp (name = "Intake Test")
 public class IntakeTest extends OpMode {
 
-    Shooter shooter = new Shooter();
+    Robot robot = new Robot();
     double intakeLiftUp = 0;
     double intakeLiftDown = 0.52;
     int probeUp = 0;
@@ -20,13 +20,13 @@ public class IntakeTest extends OpMode {
     @Override
     public void init() {
         intake.init(hardwareMap);
-        shooter.init(hardwareMap);
+        robot.init(hardwareMap);
     }
 
     @Override
     public void loop() {
-        shooter.setPollenFlywheelSpeed(1400);
-        shooter.setNectarFlywheelSpeed(1600);
+        robot.setPollenFlywheelSpeed(1400);
+        robot.setNectarFlywheelSpeed(1600);
 
         if (gamepad1.right_trigger > 0.3) {
             intake.runIntake(1.0);

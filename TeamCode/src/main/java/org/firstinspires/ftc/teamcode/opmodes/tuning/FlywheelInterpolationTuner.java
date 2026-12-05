@@ -9,13 +9,13 @@ import com.qualcomm.robotcore.util.Range;
 
 import org.firstinspires.ftc.teamcode.mechanisms.Hood;
 import org.firstinspires.ftc.teamcode.mechanisms.Intake;
-import org.firstinspires.ftc.teamcode.mechanisms.Shooter;
+import org.firstinspires.ftc.teamcode.mechanisms.Robot;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @TeleOp(name = "Interpolation Tuner", group = "Tuning")
 public class FlywheelInterpolationTuner extends OpMode {
 
-    Shooter shooter = new Shooter();
+    Robot robot = new Robot();
     Hood hood = new Hood();
     Intake intake = new Intake();
 
@@ -40,7 +40,7 @@ public class FlywheelInterpolationTuner extends OpMode {
 
     @Override
     public void init() {
-        shooter.init(hardwareMap);
+        robot.init(hardwareMap);
         hood.init(hardwareMap);
         intake.init(hardwareMap);
 
@@ -117,8 +117,8 @@ public class FlywheelInterpolationTuner extends OpMode {
 
         hood.setNectarHoodPos(nectarHoodPos);
         hood.setPollenHoodPos(pollenHoodPos);
-        shooter.setPollenFlywheelSpeed(pollenFlywheelSpeed);
-        shooter.setNectarFlywheelSpeed(nectarFlywheelSpeed);
+        robot.setPollenFlywheelSpeed(pollenFlywheelSpeed);
+        robot.setNectarFlywheelSpeed(nectarFlywheelSpeed);
 
         telemetry.addLine("dpad up and down for pollen, triangle and cross for nectar");
         telemetry.addData("Pollen Hood Position:", pollenHoodPos);
@@ -126,10 +126,10 @@ public class FlywheelInterpolationTuner extends OpMode {
         telemetry.addLine();
         telemetry.addLine("dpad right and left for pollen, square and circle for nectar");
         telemetry.addData("Pollen Flywheel Speed", pollenFlywheelSpeed);
-        telemetry.addData("Pollen Flywheel Current", shooter.getAmperagePollen());
+        telemetry.addData("Pollen Flywheel Current", robot.getAmperagePollen());
         telemetry.addLine();
         telemetry.addData("Nectar Flywheel Speed", nectarFlywheelSpeed);
-        telemetry.addData("Nectar FLywheel Current", shooter.getAmperageNectar());
+        telemetry.addData("Nectar FLywheel Current", robot.getAmperageNectar());
         telemetry.addLine();
         telemetry.addData("Distance", targetDistance);
         telemetry.addData("Target Heading", targetHeading);

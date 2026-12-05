@@ -1,28 +1,26 @@
 package org.firstinspires.ftc.teamcode.mechanisms;
 
+import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
 import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
 
 
-public class Shooter {
-    private DcMotorEx pollenFlywheel;
-    private DcMotorEx nectarFlywheel;
-    private Intake intake;
-    Hood hood = new Hood();
+public class Robot {
+    private DcMotorEx pollenFlywheel, nectarFlywheel, transfer, intake;
+    private Servo gate;
+    private CRServo nectarTurretDrive1, pollenTurretDrive1, nectarTurretDrive2, pollenTurretDrive2;
 
     double pollenF = 13;
     double pollenP = 200;
     double nectarF = 13.95;
     double nectarP = 200;
-
-    int gateOpen = 1;
-    int gateClose = 0;
 
     private final ElapsedTime stateTimer = new ElapsedTime();
 
@@ -37,8 +35,8 @@ public class Shooter {
 
 
     //----------GATE CONSTANTS----------
-    private double gateCloseAngle = 0;
-    private double gateOpenAngle = 0.5;
+    private double gateClose = 0;
+    private double gateOpen = 0.5;
 
     //---------FLYWHEEL CONSTANTS----------
     private int shotsRemaining = 0;
@@ -63,9 +61,6 @@ public class Shooter {
         nectarFlywheel.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         nectarFlywheel.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, nectarPidfCoefficients);
         nectarFlywheel.setVelocity(0.0);
-
-        hood = new Hood();
-        hood.init(hwMap);
 
         flywheelState = FlywheelState.IDLE;
     }

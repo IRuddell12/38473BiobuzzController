@@ -2,7 +2,6 @@ package org.firstinspires.ftc.teamcode.opmodes.tuning;
 
 import com.pedropathing.follower.Follower;
 
-import org.firstinspires.ftc.teamcode.mechanisms.Hood;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.math.Pose;
@@ -13,7 +12,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.mechanisms.Intake;
-import org.firstinspires.ftc.teamcode.mechanisms.Shooter;
+import org.firstinspires.ftc.teamcode.mechanisms.Robot;
 import org.firstinspires.ftc.teamcode.pedro.PoseHolder;
 import org.firstinspires.ftc.teamcode.settings.RobotSettings;
 
@@ -22,7 +21,7 @@ import org.firstinspires.ftc.teamcode.settings.RobotSettings;
 public class TeleOpTest extends OpMode {
     Intake intake = new Intake();
     //Hood hood = new Hood();
-    private Shooter flywheel = new Shooter();
+    private Robot flywheel = new Robot();
     private Follower follower;
     //public static Pose startingPoseBlue;
     private  final PoseFactory p = PoseFactory.degrees();
@@ -189,7 +188,7 @@ public class TeleOpTest extends OpMode {
         ManualDrive.driveOrHold(follower, powers);
 
         //------------------LAUNCHER CODE---------------------
-        flywheel.setPollenFlywheelSpeed(Shooter.pollenFlywheelInterpolated(targetDistance)+flywheelOffset);
+        flywheel.setPollenFlywheelSpeed(Robot.pollenFlywheelInterpolated(targetDistance)+flywheelOffset);
 //        hood.setHoodPos(Shooter.hoodInterpolated(targetDistance));
 
         if (gamepad2.dpadUpWasPressed() && flywheelOffset < 100) {

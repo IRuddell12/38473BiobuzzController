@@ -20,11 +20,9 @@ import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.pedropathing.paths.interpolator.Interpolator;
-import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.mechanisms.Intake;
-import org.firstinspires.ftc.teamcode.mechanisms.LimelightVision;
-import org.firstinspires.ftc.teamcode.mechanisms.Shooter;
+import org.firstinspires.ftc.teamcode.mechanisms.Robot;
 import static org.firstinspires.ftc.teamcode.mechanisms.commands.Commands.*;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
@@ -35,7 +33,7 @@ import org.firstinspires.ftc.teamcode.pedro.PoseHolder;
 public class BiobuzzAuto extends OpMode {
 
     private Follower follower;
-    private Shooter shooter;
+    private Robot robot;
     private Intake intake;
     //private LimelightVision limelight;
 
@@ -102,10 +100,10 @@ public class BiobuzzAuto extends OpMode {
         intake = new Intake();
         intake.init(hardwareMap);
 
-        shooter = new Shooter();
-        shooter.setIntake(intake);
-        shooter.init(hardwareMap);
-        shooter.setHoodAngles(pollenHoodAngle, nectarHoodAngle);
+        robot = new Robot();
+        robot.setIntake(intake);
+        robot.init(hardwareMap);
+        robot.setHoodAngles(pollenHoodAngle, nectarHoodAngle);
 
 //        limelight = new LimelightVision();
 //        limelight.init(hardwareMap);
@@ -124,7 +122,7 @@ public class BiobuzzAuto extends OpMode {
 
     public void loop(){
             follower.update();
-            shooter.update();
+            robot.update();
             //limelight.update();
             //intake.updateIntakeDetection();
             Scheduler.execute();
@@ -227,14 +225,14 @@ public class BiobuzzAuto extends OpMode {
 
 
     private Command setHoodAngles(double nectarAngle, double pollenAngle) {
-        return instant(() -> shooter.setHoodAngles(pollenAngle, nectarAngle));
+        return instant(() -> robot.setHoodAngles(pollenAngle, nectarAngle));
     }
 
     private Command shootPreloads() {
         return sequential(
-                setFlywheelSpeeds(shooter, 1290, 0),
+                setFlywheelSpeeds(robot, 1290, 0),
                 waitMs(500),
-                shoot(shooter, 4));
+                shoot(robot, 4));
     }
 
     private Command runCycle1() {
@@ -252,9 +250,9 @@ public class BiobuzzAuto extends OpMode {
                         setHoodAngles(nectarHoodAngle, 0.36),
                         follow(follower, flower1ToShoot2())
                 ),
-                setFlywheelSpeeds(shooter, 1245, 0),
+                setFlywheelSpeeds(robot, 1245, 0),
                 setHoodAngles(nectarHoodAngle, 0.45),
-                shoot(shooter, 4)
+                shoot(robot, 4)
         );
     }
 
@@ -272,7 +270,7 @@ public class BiobuzzAuto extends OpMode {
                 follow(follower, flower2ToShoot2()),
 
                 parallel(
-                        shoot(shooter, 4),
+                        shoot(robot, 4),
                         setProbe(intake, probeUp)
                 )
         );

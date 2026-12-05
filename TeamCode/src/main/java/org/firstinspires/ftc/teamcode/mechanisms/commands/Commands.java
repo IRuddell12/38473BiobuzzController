@@ -3,15 +3,12 @@ package org.firstinspires.ftc.teamcode.mechanisms.commands;
 import static com.pedropathing.ivy.commands.Commands.instant;
 
 import org.firstinspires.ftc.teamcode.mechanisms.Intake;
-import org.firstinspires.ftc.teamcode.mechanisms.Shooter;
+import org.firstinspires.ftc.teamcode.mechanisms.Robot;
 
 import com.pedropathing.follower.Follower;
 import com.pedropathing.ivy.Command;
 
 import com.qualcomm.robotcore.util.ElapsedTime;
-import org.firstinspires.ftc.teamcode.mechanisms.LimelightVision;
-
-
 
 
 //-----------------------SHOOTER COMMANDS-----------------------------
@@ -19,36 +16,36 @@ import org.firstinspires.ftc.teamcode.mechanisms.LimelightVision;
 public class Commands {
 
     // Fires a specified number of shots
-    public static Command shoot(Shooter shooter, int numberOfShots) {
+    public static Command shoot(Robot robot, int numberOfShots) {
 
         return Command.build()
-                .setStart(() -> shooter.fireShots(numberOfShots))
-                .setDone(shooter::isDoneShooting)
-                .requiring(shooter);
+                .setStart(() -> robot.fireShots(numberOfShots))
+                .setDone(robot::isDoneShooting)
+                .requiring(robot);
     }
 
     //Cancels the current shooting sequence
-    public static Command cancelShooting(Shooter shooter) {
+    public static Command cancelShooting(Robot robot) {
 
         return Command.build()
-                .setStart(shooter::cancelShooting)
+                .setStart(robot::cancelShooting)
                 .setDone(() -> true)
-                .requiring(shooter);
+                .requiring(robot);
     }
 
     //Sets the flywheel velocity
     public static Command setFlywheelSpeeds(
-            Shooter shooter,
+            Robot robot,
             double pollenVelocity,
             double nectarVelocity
     ) {
         return Command.build()
                 .setStart(() -> {
-                    shooter.setPollenFlywheelSpeed(pollenVelocity);
-                    shooter.setNectarFlywheelSpeed(nectarVelocity);
+                    robot.setPollenFlywheelSpeed(pollenVelocity);
+                    robot.setNectarFlywheelSpeed(nectarVelocity);
                 })
                 .setDone(() -> true)
-                .requiring(shooter);
+                .requiring(robot);
     }
 
 //-----------------------INTAKE COMMANDS-----------------------------

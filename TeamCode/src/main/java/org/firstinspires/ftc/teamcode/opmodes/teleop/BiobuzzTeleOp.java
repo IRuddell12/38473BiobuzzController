@@ -13,7 +13,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.mechanisms.Intake;
-import org.firstinspires.ftc.teamcode.mechanisms.Shooter;
+import org.firstinspires.ftc.teamcode.mechanisms.Robot;
 import org.firstinspires.ftc.teamcode.pedro.PoseHolder;
 
 //@Disabled
@@ -21,7 +21,7 @@ import org.firstinspires.ftc.teamcode.pedro.PoseHolder;
 public class BiobuzzTeleOp extends OpMode {
     Intake intake = new Intake();
     Hood hood = new Hood();
-    private Shooter shooter = new Shooter();
+    private Robot robot = new Robot();
     private Follower follower;
     private  final PoseFactory p = PoseFactory.degrees();
 
@@ -50,8 +50,8 @@ public class BiobuzzTeleOp extends OpMode {
 
         intake.init(hardwareMap);
 
-        shooter.init(hardwareMap);
-        shooter.setIntake(intake);
+        robot.init(hardwareMap);
+        robot.setIntake(intake);
 
         hood.init(hardwareMap);
 
@@ -165,13 +165,13 @@ public class BiobuzzTeleOp extends OpMode {
         ManualDrive.driveOrHold(follower, powers);
 
         //------------------LAUNCHER CODE---------------------
-        shooter.setPollenFlywheelSpeed(Shooter.pollenFlywheelInterpolated(targetDistance)+flywheelOffset);
-        shooter.setNectarFlywheelSpeed(Shooter.nectarFlywheelInterpolated(targetDistance)+flywheelOffset);
+        robot.setPollenFlywheelSpeed(Robot.pollenFlywheelInterpolated(targetDistance)+flywheelOffset);
+        robot.setNectarFlywheelSpeed(Robot.nectarFlywheelInterpolated(targetDistance)+flywheelOffset);
 
-        hood.setPollenHoodPos(Shooter.pollenHoodInterpolated(targetDistance));
-        hood.setNectarHoodPos(Shooter.nectarHoodInterpolated(targetDistance));
+        hood.setPollenHoodPos(Robot.pollenHoodInterpolated(targetDistance));
+        hood.setNectarHoodPos(Robot.nectarHoodInterpolated(targetDistance));
 
-        shooter.updateFlywheels();
+        robot.updateFlywheels();
 
         if (gamepad2.rightBumperWasPressed() && flywheelOffset < 100) {
             flywheelOffset += 10;

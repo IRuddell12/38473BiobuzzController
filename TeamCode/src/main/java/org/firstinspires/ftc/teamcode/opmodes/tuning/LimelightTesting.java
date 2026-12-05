@@ -3,8 +3,6 @@ package org.firstinspires.ftc.teamcode.opmodes.tuning;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
-import org.firstinspires.ftc.teamcode.mechanisms.LimelightVision;
-
 @TeleOp(name = "Limelight Test", group = "Tuning")
 public class LimelightTesting extends OpMode {
 
